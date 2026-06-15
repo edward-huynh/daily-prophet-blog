@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/void/schema.json",
+  "worker": {
+    "compatibility_date": "2026-06-13",
+    "compatibility_flags": ["nodejs_compat"]
+  },
+  "head": {
+    "titleTemplate": "%s | Nhật Báo Mặt Trăng",
+    "htmlAttrs": { "lang": "en" },
+    "meta": [
+      { "charset": "utf-8" },
+      { "name": "viewport", "content": "width=device-width, initial-scale=1" },
+      { "name": "description", "content": "Transfigurations, potions, charms, and dark arts — chronicles from the wizarding world." },
+      { "property": "og:type", "content": "website" },
+      { "property": "og:site_name", "content": "Nhật Báo Mặt Trăng" },
+      { "property": "og:locale", "content": "en_US" }
+    ]
+  }
+}

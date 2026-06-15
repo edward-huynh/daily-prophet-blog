@@ -1,0 +1,534 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Dark parchment background */
+  --color-parchment: #1a1612;
+  --color-parchment-light: #241f19;
+  --color-parchment-elevated: #2e2720;
+
+  /* Ink — warm, not pure black */
+  --color-ink: #e8dcc8;
+  --color-ink-muted: #a89880;
+  --color-ink-faint: #6b5e50;
+
+  /* Gold / candlelight accents */
+  --color-gold: #c9a84c;
+  --color-gold-dim: #a08030;
+  --color-gold-glow: #e0c060;
+
+  /* Crimson / house points accent */
+  --color-crimson: #8b1a1a;
+  --color-crimson-light: #b22424;
+
+  /* Rules and borders */
+  --color-rule: #3d342a;
+  --color-rule-light: #4a3f34;
+  --color-rule-gold: #5a4a30;
+
+  /* Category / section labels */
+  --color-label: #7a8a6a;
+  --color-label-dim: #5a6a4a;
+
+  /* Dateline / metadata */
+  --color-dateline: #8a7a68;
+
+  /* Paper-like overlay for cards */
+  --color-card: #2a231c;
+
+  /* Typography */
+  --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", "Palatino", serif;
+  --font-body: "EB Garamond", "Palatino Linotype", "Book Antiqua", "Palatino", serif;
+  --font-masthead: "Cinzel", "Palatino Linotype", serif;
+  --font-mono: "JetBrains Mono", "SF Mono", monospace;
+  --font-accent: "Cormorant Garamond", "EB Garamond", serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+@layer base {
+  * {
+    border-radius: 0;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Subtle parchment texture with moon glow */
+    background-image:
+      /* Moon glow — soft circular light in upper-right */
+      radial-gradient(circle at 85% 12%, rgba(201, 168, 76, 0.06) 0%, transparent 35%),
+      /* Secondary moon glow — lower-left */
+      radial-gradient(circle at 10% 75%, rgba(201, 168, 76, 0.035) 0%, transparent 30%),
+      /* Warm candlelight from above */
+      radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Crescent moon watermark — top-right corner */
+  body::before {
+    content: "☽";
+    position: fixed;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    color: var(--color-gold-dim);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+    line-height: 1;
+  }
+
+  /* Crescent moon watermark — bottom-left corner */
+  body::after {
+    content: "☾";
+    position: fixed;
+    bottom: 1rem;
+    left: 1.5rem;
+    font-size: 1.8rem;
+    color: var(--color-gold-dim);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+    line-height: 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-parchment);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-rule);
+    border: 1px solid var(--color-rule-gold);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-rule-light);
+  }
+
+  ::selection {
+    background: var(--color-gold-dim);
+    color: var(--color-parchment);
+  }
+}
+
+@layer components {
+  /* === LAYOUT === */
+  .container {
+    @apply mx-auto max-w-5xl px-6;
+  }
+
+  .container-wide {
+    @apply mx-auto max-w-6xl px-6;
+  }
+
+  /* === ORNAMENTAL RULES === */
+  .rule {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .rule-gold {
+    border-top: 1px solid var(--color-rule-gold);
+  }
+
+  .rule-double {
+    border-top: 3px double var(--color-rule-gold);
+    border-bottom: 1px solid var(--color-rule-gold);
+    padding: 3px 0;
+  }
+
+  .rule-thick {
+    border-top: 2px solid var(--color-gold-dim);
+    border-bottom: 1px solid var(--color-gold-dim);
+    padding: 4px 0;
+  }
+
+  .col-rule {
+    border-right: 1px solid var(--color-rule);
+  }
+
+  /* === MASTHEAD === */
+  .masthead {
+    font-family: var(--font-masthead);
+    text-align: center;
+    padding: 2rem 0 1.25rem;
+    position: relative;
+  }
+
+  /* Moon phases flanking the title */
+  .masthead::before,
+  .masthead::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-gold-dim);
+    font-size: 0.85rem;
+    opacity: 0.35;
+  }
+  .masthead::before {
+    content: "☽ ✦ ☾";
+    left: 0.75rem;
+    letter-spacing: 0.15em;
+  }
+  .masthead::after {
+    content: "☽ ✦ ☾";
+    right: 0.75rem;
+    letter-spacing: 0.15em;
+  }
+
+  .masthead-title {
+    font-family: var(--font-masthead);
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+    text-shadow: 0 0 40px rgba(201, 168, 76, 0.15);
+  }
+
+  .masthead-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0.5rem auto;
+    color: var(--color-gold-dim);
+    font-size: 0.6rem;
+  }
+  .masthead-divider::before,
+  .masthead-divider::after {
+    content: "";
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-rule-gold), transparent);
+  }
+
+  .masthead-meta {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-muted);
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    font-style: italic;
+  }
+
+  /* === HEADLINE STYLES === */
+  .headline-xl {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+  }
+
+  .headline-lg {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+  }
+
+  .headline-md {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: var(--color-ink);
+  }
+
+  .headline-sm {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  /* === CATEGORY / SECTION LABEL === */
+  .category-label {
+    font-family: var(--font-accent);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-label);
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  /* === DATELINE / METADATA === */
+  .dateline {
+    font-family: var(--font-accent);
+    font-size: 0.75rem;
+    color: var(--color-dateline);
+    font-style: italic;
+  }
+
+  /* === BODY TEXT === */
+  .body-text {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-ink-muted);
+  }
+
+  /* === LINKS === */
+  .news-link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 3px;
+    transition: all 0.2s ease;
+  }
+
+  .news-link:hover {
+    color: var(--color-gold);
+    text-decoration-color: var(--color-gold-dim);
+  }
+
+  /* === ARTICLE IMAGE === */
+  .article-image {
+    @apply w-full my-6;
+    border: 1px solid var(--color-rule-gold);
+    padding: 3px;
+    background: var(--color-parchment-light);
+  }
+
+  .article-image img {
+    @apply w-full block;
+    filter: contrast(1.05) saturate(0.85) sepia(0.1);
+  }
+
+  .image-caption {
+    font-family: var(--font-accent);
+    font-size: 0.75rem;
+    color: var(--color-ink-faint);
+    font-style: italic;
+    padding: 0.4rem 0.6rem;
+    border-top: 1px solid var(--color-rule);
+    text-align: center;
+  }
+
+  .body-text img {
+    @apply w-full my-4;
+    border: 1px solid var(--color-rule-gold);
+    padding: 2px;
+    background: var(--color-parchment-light);
+    filter: contrast(1.05) saturate(0.85) sepia(0.1);
+  }
+
+  /* === SECTION HEADER === */
+  .section-header {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--color-gold-dim);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-header::before {
+    content: "✦";
+    font-size: 0.55rem;
+    color: var(--color-gold-dim);
+  }
+  .section-header::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-rule-gold), transparent);
+  }
+
+  /* === FORM ELEMENTS === */
+  .news-input {
+    @apply w-full px-3 py-2 text-ink font-body;
+    font-size: 0.9rem;
+    background: var(--color-parchment-light);
+    border: 1px solid var(--color-rule);
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--color-ink);
+  }
+  .news-input:focus {
+    border-color: var(--color-gold-dim);
+  }
+  .news-input::placeholder {
+    color: var(--color-ink-faint);
+  }
+
+  .news-textarea {
+    @apply w-full px-3 py-2 text-ink font-body;
+    font-size: 0.9rem;
+    min-height: 200px;
+    background: var(--color-parchment-light);
+    border: 1px solid var(--color-rule);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s;
+    color: var(--color-ink);
+  }
+  .news-textarea:focus {
+    border-color: var(--color-gold-dim);
+  }
+  .news-textarea::placeholder {
+    color: var(--color-ink-faint);
+  }
+
+  .news-label {
+    @apply block text-xs font-mono uppercase tracking-wider mb-1.5;
+    color: var(--color-gold-dim);
+  }
+
+  /* === BUTTONS === */
+  .news-btn {
+    @apply inline-flex items-center justify-center px-4 py-2 font-display text-xs uppercase tracking-widest;
+    background: var(--color-gold-dim);
+    color: var(--color-parchment);
+    border: 1px solid var(--color-gold);
+    transition: all 0.2s;
+    cursor: pointer;
+    letter-spacing: 0.15em;
+  }
+  .news-btn:hover {
+    background: var(--color-gold);
+    border-color: var(--color-gold-glow);
+    color: var(--color-parchment);
+  }
+  .news-btn:active {
+    transform: scale(0.98);
+  }
+  .news-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .news-btn-outline {
+    @apply border bg-transparent;
+    border-color: var(--color-gold-dim);
+    color: var(--color-gold);
+  }
+  .news-btn-outline:hover {
+    background: var(--color-gold-dim);
+    color: var(--color-parchment);
+  }
+
+  .news-btn-ghost {
+    @apply border-0 bg-transparent px-2 py-1;
+    color: var(--color-ink-faint);
+  }
+  .news-btn-ghost:hover {
+    color: var(--color-gold);
+  }
+
+  .news-btn-danger {
+    @apply border bg-transparent;
+    border-color: var(--color-crimson);
+    color: var(--color-crimson-light);
+  }
+  .news-btn-danger:hover {
+    background: var(--color-crimson);
+    color: var(--color-ink);
+  }
+
+  /* === BADGE === */
+  .news-badge {
+    @apply inline-block px-2 py-0.5 font-accent text-[0.65rem] uppercase tracking-wider italic;
+  }
+  .news-badge-published {
+    border: 1px solid var(--color-gold-dim);
+    color: var(--color-gold);
+  }
+  .news-badge-draft {
+    border: 1px solid var(--color-rule);
+    color: var(--color-ink-faint);
+  }
+
+  /* === TABLE === */
+  .news-table {
+    @apply w-full border-collapse;
+  }
+  .news-table th {
+    @apply text-left font-display text-[0.65rem] uppercase tracking-wider py-2 pr-4;
+    color: var(--color-gold-dim);
+    border-bottom: 2px solid var(--color-gold-dim);
+  }
+  .news-table td {
+    @apply border-b py-2.5 pr-4 font-body text-sm;
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+  .news-table tr:hover td {
+    background: var(--color-parchment-elevated);
+  }
+
+  /* === ENCHANTED CARD (for featured items) === */
+  .enchanted-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-rule-gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .enchanted-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-dim), transparent);
+  }
+
+  /* === ORNAMENTAL DIVIDER === */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--color-gold-dim);
+    font-size: 0.65rem;
+    margin: 1.5rem 0;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-rule-gold), transparent);
+  }
+
+  /* === EMPTY STATE === */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 0;
+  }
+  .empty-state-icon {
+    font-size: 2rem;
+    color: var(--color-gold-dim);
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+}

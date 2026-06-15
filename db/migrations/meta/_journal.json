@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1781356417628,
+      "tag": "20260613131337_parallel_wrecking_crew",
+      "breakpoints": true
+    }
+  ]
+}
